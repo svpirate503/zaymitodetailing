@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaymito Auto Detailing - Premium Auto Detailing On your Schedule</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            background-color: #050505;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+            animation: slideDown 0.6s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .nav-logo:hover {
+            color: #90EE90;
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #90EE90;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #90EE90;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .nav-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .nav-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRp8SR-xcv5uhTf3szXYUfQnjCeTfyto1-keg&s');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            padding-top: 80px;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .business-name {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease-out 0.2s both;
+            color: #ffffff;
+        }
+
+        .main-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            letter-spacing: 3px;
+            animation: fadeInUp 1s ease-out 0.4s both;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .stats-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            margin-bottom: 10px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .rating-section {
+            margin-bottom: 50px;
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .rating-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+            letter-spacing: 2px;
+        }
+
+        .stars {
+            font-size: 2rem;
+            color: #ffd700;
+            margin-top: 10px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .buttons-section {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 20px 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary {
+            background: #90EE90;
+            color: #1a1a1a;
+            border: 2px solid #90EE90;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #7FCD7F;
+            transition: left 0.4s ease;
+            z-index: 0;
+        }
+
+        .btn-primary:hover::before {
+            left: 0;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(144, 238, 144, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+        }
+
+        .btn-secondary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            transition: left 0.4s ease;
+            z-index: 0;
+        }
+
+        .btn-secondary:hover::before {
+            left: 0;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(255, 255, 255, 0.3);
+            color: #1a1a1a;
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.8);
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1.2s both;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .work-prompt-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            animation: fadeIn 0.4s ease;
+            overflow-y: auto;
+        }
+
+        .work-prompt-overlay.active {
+            display: flex;
+        }
+
+        .work-prompt {
+            background: #0f0f0f;
+            border-radius: 20px;
+            padding: 30px;
+            width: min(1100px, 100%);
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            animation: scaleIn 0.45s ease;
+        }
+
+        .work-prompt h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .work-prompt p {
+            color: #b5b5b5;
+            margin-bottom: 25px;
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .work-card {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 16px;
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .work-card h4 {
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .work-images {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .work-images img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .work-tag {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #90EE90;
+            letter-spacing: 2px;
+        }
+
+        .work-description {
+            font-size: 0.9rem;
+            color: #d1d1d1;
+        }
+
+        .work-empty {
+            text-align: center;
+            padding: 40px;
+            color: #d1d1d1;
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+        }
+
+        .about-prompt-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.35s ease;
+            overflow-y: auto;
+        }
+
+        .about-prompt-overlay.active {
+            display: flex;
+        }
+
+        .about-prompt {
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.95), rgba(25, 25, 25, 0.95));
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            text-align: left;
+            position: relative;
+        }
+
+        .about-prompt h3 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .about-prompt .rating {
+            font-size: 1.5rem;
+            color: #ffd700;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .about-prompt ul {
+            margin-top: 20px;
+            list-style: none;
+        }
+
+        .about-prompt ul li {
+            margin-bottom: 12px;
+            font-size: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .about-prompt ul li span {
+            color: #90EE90;
+            font-weight: 700;
+        }
+
+        .close-about {
+            position: absolute;
+            top: 16px;
+            right: 24px;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .close-about:hover {
+            transform: scale(1.1);
+            color: #90EE90;
+        }
+
+        .price-prompt-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 2150;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.35s ease;
+            overflow-y: auto;
+        }
+
+        .price-prompt-overlay.active {
+            display: flex;
+        }
+
+        .price-prompt {
+            background: #0c0c0c;
+            border-radius: 24px;
+            padding: 36px;
+            max-width: 520px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+            text-align: center;
+            position: relative;
+        }
+
+        .price-prompt h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .price-items {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .price-card {
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+
+        .price-card .label {
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .price-card .value {
+            font-size: 1.3rem;
+            color: #90EE90;
+            font-weight: 700;
+        }
+
+        .price-note {
+            margin-top: 25px;
+            font-size: 0.95rem;
+            color: #cfcfcf;
+        }
+
+        .close-price {
+            position: absolute;
+            top: 16px;
+            right: 24px;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .close-price:hover {
+            transform: scale(1.1);
+            color: #90EE90;
+        }
+
+        .testimonial-prompt-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.94);
+            z-index: 2200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.35s ease;
+            overflow-y: auto;
+        }
+
+        .testimonial-prompt-overlay.active {
+            display: flex;
+        }
+
+        .testimonial-prompt {
+            background: #0a0a0a;
+            border-radius: 26px;
+            width: min(1100px, 100%);
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 40px 90px rgba(0, 0, 0, 0.65);
+            position: relative;
+        }
+
+        .testimonial-prompt h3 {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+
+        .testimonial-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .testimonial-card {
+            padding: 18px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .testimonial-card h4 {
+            margin-bottom: 4px;
+        }
+
+        .testimonial-stars {
+            color: #ffd700;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-comment {
+            color: #cdcdcd;
+            font-size: 0.95rem;
+        }
+
+        .testimonial-stars .star-muted {
+            color: rgba(255, 255, 255, 0.12);
+        }
+
+        .testimonial-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .testimonial-form input,
+        .testimonial-form textarea {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 14px;
+            color: #ffffff;
+            font-size: 1rem;
+        }
+
+        .testimonial-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .star-picker {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 10px 0;
+        }
+
+        .star-button {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: transform 0.2s ease, color 0.2s ease;
+            touch-action: manipulation;
+        }
+
+        .star-button.active,
+        .star-button:hover,
+        .star-button:focus-visible {
+            color: #ffd700;
+            transform: scale(1.1);
+        }
+
+        .testimonial-errors {
+            background: rgba(255, 0, 0, 0.15);
+            border: 1px solid rgba(255, 0, 0, 0.4);
+            border-radius: 12px;
+            padding: 12px;
+            color: #ff9b9b;
+        }
+
+        .close-testimonial {
+            position: absolute;
+            top: 16px;
+            right: 24px;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .close-testimonial:hover {
+            transform: scale(1.1);
+            color: #90EE90;
+        }
+
+        .booking-prompt-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.94);
+            z-index: 2250;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.35s ease;
+            overflow-y: auto;
+        }
+
+        .booking-prompt-overlay.active {
+            display: flex;
+        }
+
+        .booking-prompt {
+            background: #0a0a0a;
+            border-radius: 24px;
+            width: min(900px, 100%);
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+
+        .booking-prompt h3 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .booking-prompt p {
+            color: #c9c9c9;
+            margin-bottom: 20px;
+        }
+
+        .close-booking {
+            position: absolute;
+            top: 16px;
+            right: 24px;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .close-booking:hover {
+            transform: scale(1.1);
+            color: #90EE90;
+        }
+
+        @media (max-width: 768px) {
+            .work-prompt-overlay,
+            .about-prompt-overlay,
+            .price-prompt-overlay,
+            .testimonial-prompt-overlay,
+            .booking-prompt-overlay {
+                align-items: flex-start;
+                padding: 70px 12px 24px;
+            }
+
+            .work-prompt,
+            .about-prompt,
+            .price-prompt,
+            .testimonial-prompt,
+            .booking-prompt {
+                width: 100%;
+                max-height: none;
+            }
+
+            .testimonial-prompt {
+                grid-template-columns: 1fr;
+                padding: 30px 20px;
+            }
+
+            .testimonial-list {
+                max-height: 45vh;
+                overflow-y: auto;
+            }
+
+            .work-prompt {
+                padding: 24px 18px;
+            }
+
+            .work-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .price-prompt,
+            .about-prompt {
+                padding: 28px 20px;
+            }
+
+            .work-images {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .work-prompt-overlay,
+            .about-prompt-overlay,
+            .price-prompt-overlay,
+            .testimonial-prompt-overlay,
+            .booking-prompt-overlay {
+                padding: 60px 10px 16px;
+            }
+
+            .testimonial-prompt,
+            .booking-prompt {
+                padding: 24px 16px;
+            }
+
+            .star-button {
+                font-size: 1.6rem;
+            }
+
+            .price-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .about-prompt h3,
+            .price-prompt h3,
+            .work-prompt h3 {
+                font-size: 1.6rem;
+            }
+
+            .work-prompt {
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+        }
+        .close-prompt {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .close-prompt:hover {
+            transform: scale(1.1);
+            color: #90EE90;
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(0, 0, 0, 0.98);
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: center;
+                padding-top: 50px;
+                gap: 30px;
+                transition: left 0.3s ease;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .business-name {
+                font-size: 2.5rem;
+                letter-spacing: 4px;
+            }
+
+            .main-title {
+                font-size: 2.5rem;
+                letter-spacing: 2px;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .stat-label {
+                font-size: 1rem;
+            }
+
+            .rating-text {
+                font-size: 1.2rem;
+            }
+
+            .stars {
+                font-size: 1.5rem;
+            }
+
+            .btn {
+                padding: 18px 40px;
+                font-size: 1rem;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .buttons-section {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .stats-section {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .business-name {
+                font-size: 2rem;
+                letter-spacing: 3px;
+            }
+
+            .main-title {
+                font-size: 2rem;
+                letter-spacing: 1px;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .stat-label {
+                font-size: 0.9rem;
+            }
+
+            .btn {
+                padding: 15px 35px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">Zaymito</a>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link" id="aboutLink">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#services" class="nav-link" id="servicesLink">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#price" class="nav-link" id="priceLink">Price</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#testimonials" class="nav-link" id="testimonialsLink">Testimonials</a>
+                </li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1 class="business-name">Zaymito Auto Detailing</h1>
+            
+            <h2 class="main-title">Premium Auto Detailing On your Schedule</h2>
+            
+            <div class="stats-section">
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Car Detailled</div>
+                </div>
+            </div>
+            
+            <div class="rating-section">
+                <div class="rating-text">5 Star Auto Detailing Business</div>
+                <div class="stars">★★★★★</div>
+            </div>
+            
+            <div class="buttons-section">
+                <a href="#book" class="btn btn-primary" onclick="handleBookNow(); return false;">
+                    <span>Book now</span>
+                </a>
+                <a href="#work" class="btn btn-secondary" onclick="handleViewWork(); return false;">
+                    <span>View Our Work</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="workPrompt" class="work-prompt-overlay" aria-hidden="true">
+        <div class="work-prompt">
+            <button type="button" class="close-prompt" id="closeWorkPrompt" aria-label="Close gallery">&times;</button>
+            <h3>Signature Before & After Gallery</h3>
+            <p>See how our premium detailing process restores every vehicle.</p>
+            {% if before_after_items %}
+                <div class="work-grid">
+                    {% for item in before_after_items %}
+                        <article class="work-card">
+                            <div class="work-tag">Project {{ forloop.counter }}</div>
+                            <h4>{{ item.title|default:"Zaymito Transformation" }}</h4>
+                            <div class="work-images">
+                                <figure>
+                                    <img src="{{ item.before_image.url }}" alt="{{ item.title }} before detail">
+                                </figure>
+                                <figure>
+                                    <img src="{{ item.after_image.url }}" alt="{{ item.title }} after detail">
+                                </figure>
+                            </div>
+                            {% if item.description %}
+                                <p class="work-description">{{ item.description }}</p>
+                            {% endif %}
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="work-empty">
+                    <p>No detailing projects have been published yet. Check back soon!</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div id="aboutPrompt" class="about-prompt-overlay" aria-hidden="true">
+        <div class="about-prompt">
+            <button type="button" class="close-about" id="closeAboutPrompt" aria-label="Close about dialog">&times;</button>
+            <h3>About Zaymito Auto Detailing</h3>
+            <p>We are a 5-star boutique studio dedicated to elevating every drive through flawless exterior and interior care.</p>
+            <div class="rating">★★★★★ Trusted Detailing Experts</div>
+            <ul>
+                <li><span>Exterior Excellence:</span> Paint correction, ceramic protection, and show-car level finishes.</li>
+                <li><span>Interior Sanctuary:</span> Deep decontamination, leather revival, and premium odor neutralization.</li>
+                <li><span>Concierge Experience:</span> White-glove service tailored to your schedule and vehicle lifestyle.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="pricePrompt" class="price-prompt-overlay" aria-hidden="true">
+        <div class="price-prompt">
+            <button type="button" class="close-price" id="closePricePrompt" aria-label="Close pricing">&times;</button>
+            <h3>Premium Detailing Investment</h3>
+            <p>Choose the finish that fits your vehicle’s needs.</p>
+            <div class="price-items">
+                <div class="price-card">
+                    <span class="label">Exterior Detailing</span>
+                    <span class="value">$120</span>
+                </div>
+                <div class="price-card">
+                    <span class="label">Interior Detailing</span>
+                    <span class="value">$120</span>
+                </div>
+                <div class="price-card">
+                    <span class="label">Complete Experience</span>
+                    <span class="value">$240</span>
+                </div>
+            </div>
+            <p class="price-note">All prices in USD. Includes premium products, expert care, and satisfaction guarantee.</p>
+        </div>
+    </div>
+
+    <div id="testimonialPrompt" class="testimonial-prompt-overlay" aria-hidden="true">
+        <div class="testimonial-prompt">
+            <button type="button" class="close-testimonial" id="closeTestimonialPrompt" aria-label="Close testimonials">&times;</button>
+            <section>
+                <h3>Client Testimonials</h3>
+                <p>Every review is from a real ride transformed by Zaymito.</p>
+                <div class="testimonial-list">
+                    {% if testimonials %}
+                        {% for testimonial in testimonials %}
+                            <article class="testimonial-card">
+                                <div class="testimonial-stars">
+                                    {% for _ in "12345"|make_list %}
+                                        {% if forloop.counter <= testimonial.rating %}
+                                            ★
+                                        {% else %}
+                                            <span class="star-muted">★</span>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                                <h4>{{ testimonial.name }}</h4>
+                                <p class="testimonial-comment">{{ testimonial.comment }}</p>
+                            </article>
+                        {% endfor %}
+                    {% else %}
+                        <div class="testimonial-card">
+                            <p>No testimonials have been published yet. Be the first to share your experience!</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </section>
+            <section>
+                <h3>Share Your Experience</h3>
+                <p>Tap the stars and tell us how we did.</p>
+                {% if testimonial_errors %}
+                    <div class="testimonial-errors">
+                        <ul>
+                            {% for error in testimonial_errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+                <form method="post" class="testimonial-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="testimonial">
+                    <input type="hidden" name="rating" id="testimonialRatingInput" value="{{ testimonial_data.rating }}">
+                    <label for="testimonialName">Name</label>
+                    <input type="text" id="testimonialName" name="name" placeholder="Your name" value="{{ testimonial_data.name }}">
+                    <label>Rating</label>
+                    <div class="star-picker" id="testimonialStars">
+                        {% for _ in "12345"|make_list %}
+                            <button type="button" class="star-button" data-value="{{ forloop.counter }}" aria-label="{{ forloop.counter }} star">★</button>
+                        {% endfor %}
+                    </div>
+                    <label for="testimonialComment">Comment</label>
+                    <textarea id="testimonialComment" name="comment" placeholder="Tell us about your detailing experience">{{ testimonial_data.comment }}</textarea>
+                    <button type="submit" class="btn btn-primary"><span>Submit Review</span></button>
+                </form>
+            </section>
+        </div>
+    </div>
+
+    <div id="bookingPrompt" class="booking-prompt-overlay" aria-hidden="true">
+        <div class="booking-prompt">
+            <button type="button" class="close-booking" id="closeBookingPrompt" aria-label="Close booking">&times;</button>
+            <h3>Book Your Detail</h3>
+            <p>Choose the best time for your Zaymito experience.</p>
+            <div id="bookingEmbed">
+                <script src="https://embed.ycb.me" async="true" data-domain="gabebarber" data-displaymode="auto"></script>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Zaymito Auto Detailing. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        const workPrompt = document.getElementById('workPrompt');
+        const closeWorkPrompt = document.getElementById('closeWorkPrompt');
+        const aboutLink = document.getElementById('aboutLink');
+        const aboutPrompt = document.getElementById('aboutPrompt');
+        const closeAboutPrompt = document.getElementById('closeAboutPrompt');
+        const pricePrompt = document.getElementById('pricePrompt');
+        const closePricePrompt = document.getElementById('closePricePrompt');
+        const testimonialsLink = document.getElementById('testimonialsLink');
+        const testimonialPrompt = document.getElementById('testimonialPrompt');
+        const closeTestimonialPrompt = document.getElementById('closeTestimonialPrompt');
+        const testimonialStars = document.getElementById('testimonialStars');
+        const testimonialRatingInput = document.getElementById('testimonialRatingInput');
+
+        navToggle.addEventListener('click', function() {
+            navToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                navToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                if (href === '#about') {
+                    openAboutModal();
+                    return;
+                }
+                if (href === '#price') {
+                    openPriceModal();
+                    return;
+                }
+                if (href === '#testimonials') {
+                    openTestimonialModal();
+                    return;
+                }
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        function handleBookNow() {
+            openBookingModal();
+        }
+
+        function handleViewWork() {
+            if (workPrompt) {
+                workPrompt.classList.add('active');
+                workPrompt.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('modal-open');
+            }
+        }
+
+        function closeWorkModal() {
+            if (workPrompt) {
+                workPrompt.classList.remove('active');
+                workPrompt.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('modal-open');
+            }
+        }
+
+        if (closeWorkPrompt) {
+            closeWorkPrompt.addEventListener('click', closeWorkModal);
+        }
+
+        if (workPrompt) {
+            workPrompt.addEventListener('click', function (event) {
+                if (event.target === workPrompt) {
+                    closeWorkModal();
+                }
+            });
+        }
+
+        function openAboutModal() {
+            if (aboutPrompt) {
+                aboutPrompt.classList.add('active');
+                aboutPrompt.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('modal-open');
+            }
+        }
+
+        function closeAboutModal() {
+            if (aboutPrompt) {
+                aboutPrompt.classList.remove('active');
+                aboutPrompt.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('modal-open');
+            }
+        }
+
+        if (closeAboutPrompt) {
+            closeAboutPrompt.addEventListener('click', closeAboutModal);
+        }
+
+        if (aboutPrompt) {
+            aboutPrompt.addEventListener('click', function (event) {
+                if (event.target === aboutPrompt) {
+                    closeAboutModal();
+                }
+            });
+        }
+
+        function openPriceModal() {
+            if (pricePrompt) {
+                pricePrompt.classList.add('active');
+                pricePrompt.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('modal-open');
+            }
+        }
+
+        function closePriceModal() {
+            if (pricePrompt) {
+                pricePrompt.classList.remove('active');
+                pricePrompt.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('modal-open');
+            }
+        }
+
+        if (closePricePrompt) {
+            closePricePrompt.addEventListener('click', closePriceModal);
+        }
+
+        if (pricePrompt) {
+            pricePrompt.addEventListener('click', function (event) {
+                if (event.target === pricePrompt) {
+                    closePriceModal();
+                }
+            });
+        }
+
+        function openTestimonialModal() {
+            if (testimonialPrompt) {
+                testimonialPrompt.classList.add('active');
+                testimonialPrompt.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('modal-open');
+                syncStarButtons();
+            }
+        }
+
+        function closeTestimonialModal() {
+            if (testimonialPrompt) {
+                testimonialPrompt.classList.remove('active');
+                testimonialPrompt.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('modal-open');
+            }
+        }
+
+        if (testimonialsLink) {
+            testimonialsLink.addEventListener('click', function(event) {
+                event.preventDefault();
+                openTestimonialModal();
+            });
+        }
+
+        if (closeTestimonialPrompt) {
+            closeTestimonialPrompt.addEventListener('click', closeTestimonialModal);
+        }
+
+        if (testimonialPrompt) {
+            testimonialPrompt.addEventListener('click', function(event) {
+                if (event.target === testimonialPrompt) {
+                    closeTestimonialModal();
+                }
+            });
+        }
+
+        function syncStarButtons(value) {
+            if (!testimonialStars) return;
+            const buttons = testimonialStars.querySelectorAll('.star-button');
+            const selectedValue = value || testimonialRatingInput?.value;
+            buttons.forEach(button => {
+                const isActive = selectedValue && Number(button.dataset.value) <= Number(selectedValue);
+                button.classList.toggle('active', Boolean(isActive));
+                button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            });
+        }
+
+        if (testimonialStars) {
+            testimonialStars.querySelectorAll('.star-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    if (testimonialRatingInput) {
+                        testimonialRatingInput.value = this.dataset.value;
+                    }
+                    syncStarButtons(this.dataset.value);
+                });
+            });
+            syncStarButtons();
+        }
+
+        const bookingPrompt = document.getElementById('bookingPrompt');
+        const closeBookingPrompt = document.getElementById('closeBookingPrompt');
+
+        function openBookingModal() {
+            if (bookingPrompt) {
+                bookingPrompt.classList.add('active');
+                bookingPrompt.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('modal-open');
+            }
+        }
+
+        function closeBookingModal() {
+            if (bookingPrompt) {
+                bookingPrompt.classList.remove('active');
+                bookingPrompt.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('modal-open');
+            }
+        }
+
+        if (closeBookingPrompt) {
+            closeBookingPrompt.addEventListener('click', closeBookingModal);
+        }
+
+        if (bookingPrompt) {
+            bookingPrompt.addEventListener('click', function(event) {
+                if (event.target === bookingPrompt) {
+                    closeBookingModal();
+                }
+            });
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                if (workPrompt && workPrompt.classList.contains('active')) {
+                    closeWorkModal();
+                }
+                if (aboutPrompt && aboutPrompt.classList.contains('active')) {
+                    closeAboutModal();
+                }
+                if (pricePrompt && pricePrompt.classList.contains('active')) {
+                    closePriceModal();
+                }
+                if (testimonialPrompt && testimonialPrompt.classList.contains('active')) {
+                    closeTestimonialModal();
+                }
+                if (bookingPrompt && bookingPrompt.classList.contains('active')) {
+                    closeBookingModal();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
